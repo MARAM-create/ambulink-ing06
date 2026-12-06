@@ -23,11 +23,19 @@ Then open http://localhost:8000/docs to test the API.
 
 ## Tests
 
-![compose ps](docs/screenshots/01-compose-ps.png)
-![health](docs/screenshots/02-health.png)
-![list](docs/screenshots/03-list.png)
-![post](docs/screenshots/04-post.png)
-![503](docs/screenshots/05-health-503.png)
+## Tests
+
+Containers running:
+![compose ps](docs/01-compose-ps.png)
+
+List of ambulances:
+![list](docs/02-list.png)
+
+Add an ambulance:
+![post](docs/03-post.png)
+
+Update GPS position:
+![position](docs/04-put-position.png)
 
 ## Some choices I made
 
