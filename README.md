@@ -39,7 +39,7 @@ Then open http://localhost:8000/docs to test the API.
 
 ## Deployment plan
 
-My deployment plan is in docs/deployment-plan.pdf
+My deployment plan is here: [docs/deployment-plan.md](docs/deployment-plan.md)
 
 ## Author
 
