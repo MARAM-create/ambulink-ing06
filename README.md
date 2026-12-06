@@ -1,31 +1,46 @@
-# ambulink-ing06
+# AmbuLink - Test PFE ING-06
 
-API simple (FastAPI) + base PostgreSQL pour gérer une flotte d'ambulances, lancées avec Docker Compose.
-Données fictives.
+This is my project for the AmbuLink PFE test (ING-06).
+It has a simple API to manage ambulances and a PostgreSQL database.
+Everything runs with Docker Compose. All the data is fake.
 
-## Lancer
+## How to run it
 
-```bash
+```
 cp .env.example .env
 docker compose up -d --build
+docker compose ps
 ```
 
-API : http://localhost:8000/docs
+Then open http://localhost:8000/docs to test the API.
 
-## Endpoints
+## What the API does
 
-- `GET /health` : état de l'API et de la base
-- `GET /ambulances` : liste des ambulances
-- `POST /ambulances` : ajouter une ambulance
-- `PUT /ambulances/{id}/position` : mettre à jour la position GPS
+- `GET /health` : check if the API and the database are working
+- `GET /ambulances` : see all the ambulances with their position
+- `POST /ambulances` : add a new ambulance
+- `PUT /ambulances/{id}/position` : update the GPS position of an ambulance
 
-## Choix techniques
+## Tests
 
-- L'API attend que la base soit prête (healthcheck)
-- La base n'est pas exposée à l'extérieur
-- Les données sont conservées dans un volume
-- Les secrets sont dans `.env`, jamais sur GitHub
+![compose ps](docs/screenshots/01-compose-ps.png)
+![health](docs/screenshots/02-health.png)
+![list](docs/screenshots/03-list.png)
+![post](docs/screenshots/04-post.png)
+![503](docs/screenshots/05-health-503.png)
 
-## Plan de déploiement
+## Some choices I made
 
-Voir [docs/deployment-plan.pdf](docs/deployment-plan.pdf)
+- The API waits until the database is ready before starting
+- The database is not open to the outside, only the API can use it
+- The data is saved in a volume, so it is not lost when containers restart
+- The API container does not run as root
+- Passwords are in the .env file, which is not pushed to GitHub
+
+## Deployment plan
+
+My deployment plan is in docs/deployment-plan.pdf
+
+## Author
+
+Maram Rabeh - Cloud & DevSecOps student at ESPRIT
